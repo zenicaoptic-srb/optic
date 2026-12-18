@@ -1,0 +1,20 @@
+{
+ "framework": null,
+ "buildCommand": null,
+ "installCommand": null,
+ "outputDirectory": ".",
+ "trailingSlash": true,
+ "redirects": [
+  {
+   "source": "/(.*)",
+   "has": [
+    {
+     "type": "host",
+     "value": "optikazenica.rs"
+    }
+   ],
+   "destination": "https://www.optikazenica.rs/$1",
+   "permanent": true
+  }
+ ]
+}

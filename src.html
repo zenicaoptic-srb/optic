@@ -161,7 +161,7 @@ footer .fine button{display:block;min-height:48px;padding:0 16px;border:2px soli
 @media (min-width:760px){.toolgrid{grid-template-columns:repeat(4,minmax(0,1fr))}}
 </style>
 
-<header class="bleed"><div class="wrap in" style="padding-inline:max(20px,env(safe-area-inset-left,0px))"><span class="brand"><a class="logo" href="#pocetna" aria-label="zenica Journal, početna">/*LOGO*/</a></span><nav id="nav" aria-label="Glavna"></nav></div></header>
+/*TLSPRITE*/<header class="bleed"><div class="wrap in" style="padding-inline:max(20px,env(safe-area-inset-left,0px))"><span class="brand"><a class="logo" href="#pocetna" aria-label="zenica Journal, početna">/*LOGO*/</a></span><nav id="nav" aria-label="Glavna"></nav></div></header>
 <div id="prog" hidden><i></i></div>
 <main id="app" class="wrap"></main>
 <footer id="ft" class="bleed"></footer>
@@ -226,8 +226,8 @@ var V={
   var a=A(id)||ART[0],rel=ART.filter(function(x){return x!==a}).sort(function(x,y){return (y.c===a.c)-(x.c===a.c)}).slice(0,3);
   var body=a.s.map(function(x){var m=x.match(/^\{\{(\w+)\}\}$/);return m?W(m[1],a):x}).join('');
   var words=body.replace(/<[^>]+>/g,' ').split(/\s+/).length,min=Math.max(2,Math.round(words/190)+(a.s.join('').split('{{').length-1));
-  var verdict=a.v?'<section class="verdict" aria-label="Ukratko"><p class="label">Ukratko</p><ul>'+a.v.map(function(v){return '<li><button type="button" data-go="'+v[2]+'"><b>'+v[0]+'</b><span>'+v[1]+'</span></button></li>'}).join('')+'</ul></section>':'';
-  return '<article><div class="arthero bleed">'+art(a.a)+'</div><p class="label meta-top">'+CATS[a.c]+' · '+a.k+' · '+min+' min čitanja</p><h1>'+a.t+'</h1><p class="lede">'+a.d+'</p>'+verdict+
+  var verdict='';
+  return '<article><div class="ahero bleed"><div class="arthero">'+art(a.a)+'</div><div class="ahero-t">'+(a.id==='lamborghini'?'<svg class="tl-shield tl-hero" viewBox="505 0 508 603" role="img" aria-label="Tonino Lamborghini"><use href="#tl-all"/></svg>':'')+'<p class="label meta-top">'+CATS[a.c]+' · '+min+' min čitanja</p><h1>'+a.t+'</h1></div></div><p class="lede">'+a.d+'</p>'+verdict+
   '<div class="body">'+body+(a.src?'<section class="src" id="izvori"><h2>Izvori</h2><ul>'+a.src+'</ul></section>':'')+(a.health?NOTE:'')+'</div></article><section class="sec">'+'<div class="head"><h2>Čitaj dalje</h2></div><div class="grid three">'+rel.map(function(x){return card(x,'','r34')}).join('')+'</div></section>';
  }
 };

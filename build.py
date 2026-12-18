@@ -4,7 +4,7 @@ import subprocess,json
 s=open('src.html').read()
 js=subprocess.run(['/tmp/claude-0/deps/node_modules/.bin/esbuild','w/widgets.jsx','--jsx=transform','--jsx-factory=React.createElement','--jsx-fragment=React.Fragment','--target=es2018','--minify'],capture_output=True,text=True,check=True).stdout.replace('</','<\\/')
 art=open('w/articles.js').read().replace('/*FAQ_POGRESNE*/',json.dumps(json.load(open('w/faq.json')),ensure_ascii=False))
-s=s.replace('/*ARTICLES*/',art).replace('/*WCSS*/',open('w/widgets.css').read()).replace('/*WJS*/',js)
+s=s.replace('/*TLSPRITE*/',open('w/tl-sprite.svg').read()).replace('/*ARTICLES*/',art).replace('/*WCSS*/',open('w/widgets.css').read()).replace('/*WJS*/',js)
 faces=''
 R={'latin':'U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2190-2193,U+2212','latin-ext':'U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+1E00-1E9F,U+20A0-20C0'}
 for pkg,fam in [('zalando-sans','Zalando Sans'),('zalando-sans-expanded','Zalando Sans Expanded')]:

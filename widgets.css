@@ -335,3 +335,41 @@ footer .in{display:block}
 
 .fz-logo{padding-block:28px;justify-items:center}.fz-logo img{width:200px;max-width:70%;height:auto;display:block}
 .fz-band.fz-logo{background:#000}
+
+/* ===== UI podizanje: veliki naslovni kadar ===== */
+.ahero{position:relative;display:grid;align-items:end;min-height:min(88svh,780px);background:var(--navy);color:var(--white);overflow:hidden}
+.ahero .arthero{position:absolute;inset:0;margin:0}
+.ahero .arthero .art{aspect-ratio:auto;max-height:none;height:100%}
+.ahero::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(0,25,96,.96) 0%,rgba(0,25,96,.7) 30%,rgba(0,25,96,0) 62%);pointer-events:none}
+.ahero-t{position:relative;z-index:1;padding:0 max(20px,env(safe-area-inset-left,0px)) 36px;display:grid;gap:14px}
+.ahero .label{color:var(--aqua);margin:0}
+.ahero h1,article .ahero h1{margin:0;font-size:clamp(38px,11.5vw,72px);line-height:1;letter-spacing:-.035em;color:var(--white);text-wrap:balance}
+.lede{font:600 22px/1.4 var(--txt);margin-top:32px}
+.body{font-size:18px;line-height:1.7}
+.body h2{font-size:30px;line-height:1.08;letter-spacing:-.02em}
+.fz-lead{font-size:26px}
+@media (min-width:760px){
+ .ahero{width:100vw;margin-left:calc(50% - 50vw);margin-right:0;min-height:min(86svh,820px)}
+ .ahero-t{padding-inline:max(20px,calc((100vw - 680px)/2));padding-bottom:56px}
+ .ahero h1,article .ahero h1{font-size:clamp(56px,6.4vw,96px)}
+ .lede{font-size:26px}
+ .body h2{font-size:38px}
+}
+
+.fz-price{grid-template-columns:repeat(2,minmax(0,1fr));column-gap:16px;row-gap:22px;padding-block:40px}
+.fz-price>div{display:grid;gap:8px;min-width:0}
+.fz-price span{font:600 12px/1 var(--txt);letter-spacing:.14em;text-transform:uppercase}
+.fz-price b{font:700 clamp(34px,10.5vw,64px)/1 var(--exp);letter-spacing:-.03em;white-space:nowrap}
+.fz-price .fz-cap{grid-column:1/-1;text-transform:none;letter-spacing:0;font-size:15px;margin:0}
+
+/* Tonino Lamborghini znak */
+.tl-shield{display:block;height:auto;aspect-ratio:508/603}
+.tl-word{display:block;height:auto;aspect-ratio:1500/240;color:var(--white)}
+.tl-hero{width:44px;margin-bottom:6px}
+.fz-mark{position:relative;overflow:hidden}
+.fz-mark .fz-shout{position:relative;z-index:1}
+.tl-bg{position:absolute;right:-18%;top:50%;width:78%;max-width:560px;transform:translateY(-50%);opacity:.2;filter:grayscale(1);pointer-events:none}
+.fz-price .tl-word{grid-column:1/-1;width:168px;color:var(--navy);margin-top:6px}
+.fz-sign{justify-items:center;gap:26px;padding-block:64px;margin-top:8px}
+.fz-sign .tl-shield{width:76px}
+.fz-sign .tl-word{width:min(240px,64%)}

@@ -1,18 +1,17 @@
 # Vision Journal
 
-Gotov sajt je `index.html` (fontovi i logo su ugrađeni) uz folder `img/`.
-Postavi oba na bilo koji statički hosting (GitHub Pages, Netlify, Vercel). Ne treba build.
-
-React se učitava sa cdnjs.cloudflare.com, pa sajt traži internet.
+Ceo sajt je jedan fajl: `index.html`. Slike, fontovi, logo i React su ugrađeni, pa ne treba ništa drugo.
+Postavi ga na GitHub Pages, Netlify ili Vercel. Radi i kad ga otvoriš direktno iz foldera.
 
 ## Izvorni kod (`source/`)
 - `src.html`: ljuska stranice i logika
 - `w/articles.js`: tekstovi članaka
 - `w/widgets.jsx` i `w/widgets.css`: interaktivni delovi
 - `w/faq.json`: pitanja za glavni članak
-- `build.py`: sastavlja `index.html` (putanje u njemu treba prilagoditi: esbuild, fontovi, `logo.svg`)
+- `img/`: originalne slike
+- `build.py`: sastavlja stranicu (putanje u njemu treba prilagoditi)
 
 ## Napomene
-- Sajt radi sa hash adresama (`#clanak-...`). Za pravi SEO treba posebna stranica za svaki članak.
-- Fotografije u `img/` verovatno nisu licencirane. Zameni ih pre objave.
+- Sajt koristi hash adrese (`#clanak-...`). Za pravi SEO treba posebna stranica za svaki članak.
+- Fotografije verovatno nisu licencirane. Zameni ih pre objave.
 - Lista čekanja ne čuva email adrese.

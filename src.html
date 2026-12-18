@@ -177,7 +177,13 @@ var TT='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="/*TT*/"/></svg>';
 
 /* ---------- fotografije ---------- */
 /* g = tačka na kojoj su naočare (u procentima), koristi se za fokus i uvećanje. Zamenite licenciranim fotografijama. */
-var IMG={bw:{f:'bw',g:[49,30],alt:'Muškarac u crnim naočarama debelog okvira'},
+var IMG={ tl_hero:{f:'tl_hero',g:[50,35],alt:'Muškarac u crnoj kožnoj jakni i velikim crnim naočarama sa crvenim detaljima'},
+ tl_zlato:{f:'tl_zlato',g:[50,50],alt:'Zlatna šarka sa štitom i bikom na okviru od kornjačevine'},
+ tl_zelena:{f:'tl_zelena',g:[50,40],alt:'Muškarac sa kovrdžavom kosom u pilot naočarama'},
+ tl_zadnja:{f:'tl_zadnja',g:[50,50],alt:'Okvir od kornjačevine sa zlatnim šarkama, viđen odozdo'},
+ tl_zena:{f:'tl_zena',g:[52,34],alt:'Žena sa mokrom kosom u crnim naočarama sa svetlo smeđim staklima'},
+ tl_logo:{f:'tl_logo',g:[50,50],alt:'Tonino Lamborghini Eyewear'},
+ bw:{f:'bw',g:[49,30],alt:'Muškarac u crnim naočarama debelog okvira'},
  krug:{f:'krug',g:[24,30],alt:'Žena u velikim okruglim sunčanim naočarama od kornjačevine'},
  kvadrat:{f:'kvadrat',g:[43,10],alt:'Muškarac u zaobljenim kvadratnim sunčanim naočarama'},
  pilot:{f:'pilot',g:[53,39],alt:'Žena u velikim pilot naočarama sa svetlim sočivima'},
@@ -204,10 +210,10 @@ var FRAMES={
 
 
 function esc(x){return String(x).replace(/&/g,'&amp;').replace(/"/g,'&quot;').replace(/</g,'&lt;')}
-function W(n,a){var p={};if(n==='faq')p={items:a.faq};if(n==='seo')p={title:a.meta.title,desc:a.meta.desc,slug:a.meta.slug,faq:a.faq};
+function W(n,a){var p={};if(n==='faq')p={items:a.faq};if(a.wp&&a.wp[n])p=a.wp[n];if(n==='seo')p={title:a.meta.title,desc:a.meta.desc,slug:a.meta.slug,faq:a.faq};
  return '<div class="wd" data-w="'+n+'" data-p="'+esc(JSON.stringify(p))+'"></div>'}
 function esc(x){return String(x).replace(/&/g,'&amp;').replace(/"/g,'&quot;').replace(/</g,'&lt;')}
-function W(n,a){var p={};if(n==='faq')p={items:a.faq};if(n==='bridge'&&a.id==='klizanje')p={sub:'Pre prodavnice tri meseca gradimo arhivu testova naočara. Ostavi email i javićemo ti kad krene.'};return '<div class="wd" data-w="'+n+'" data-p="'+esc(JSON.stringify(p))+'"></div>'}
+function W(n,a){if(n==='logo_tl')return '<div class="fz-band navy fz-logo"><img src="img/'+IMG.tl_logo.f+'.webp" alt="'+IMG.tl_logo.alt+'" width="280" height="80"></div>';if(n.indexOf('img_')===0)return '<figure class="fz-photo">'+art(n.slice(4),'')+'</figure>';var p={};if(n==='faq')p={items:a.faq};if(a.wp&&a.wp[n])p=a.wp[n];if(n==='bridge'&&a.id==='klizanje')p={sub:'Pre prodavnice tri meseca gradimo arhivu testova naočara. Ostavi email i javićemo ti kad krene.'};return '<div class="wd" data-w="'+n+'" data-p="'+esc(JSON.stringify(p))+'"></div>'}
 function A(i){return ART.filter(function(a){return a.id===i})[0]}
 function card(a,cls,ratio,dek){return '<a class="card '+cls+'" href="#clanak-'+a.id+'">'+art(a.a,ratio)+'<p class="label">'+CATS[a.c]+' · '+a.k+'</p><h3>'+a.t+'</h3>'+(dek?'<p class="dek">'+a.d+'</p>':'')+'</a>'}
 function cover(){var a=A('pogresne');return '<a class="cover bleed" style="display:block" href="#clanak-pogresne"><div style="position:relative">'+art('bw')+'</div><div class="cover-t"><p class="label">Journal · Vodič</p><h1>Kako izabrati naočare</h1><p>Pet grešaka koje pravi skoro svako, i alati koji ti izračunaju šta ti treba.</p><span class="more" style="color:var(--white)">Pročitaj vodič</span></div></a>'}

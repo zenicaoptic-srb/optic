@@ -798,8 +798,86 @@ function Duel() {
   );
 }
 
+/* ---------- 18. Lamborghini: delovi okvira, kviz, provera ---------- */
+const LPIN = [[270, 18, 240, 56], [150, 18, 150, 72], [30, 18, 30, 62], [80, 152, 80, 120]];
+function Pins({ items }) {
+  const [on, setOn] = useState(0);
+  const it = items[on];
+  return (
+    <section className="w-box" aria-labelledby="h-pins">
+      <h2 id="h-pins" className="w-sr">Delovi okvira</h2>
+      <div className="w-hot">
+        <svg viewBox="0 -10 300 180" role="img" aria-label="Okvir spreda sa četiri označena dela" className="w-hot-svg">
+          <rect x="30" y="50" width="100" height="70" rx="16" fill="var(--white)" stroke="var(--navy)" strokeWidth="6" />
+          <rect x="170" y="50" width="100" height="70" rx="16" fill="var(--white)" stroke="var(--navy)" strokeWidth="6" />
+          <path d="M130 66 H170 M130 80 H170" stroke="var(--navy)" strokeWidth="4" />
+          <path d="M140 60 H160 V92 L150 100 L140 92 Z" fill="var(--aqua)" stroke="var(--navy)" strokeWidth="3" />
+          <path d="M30 62 L6 54 M270 62 L294 54" stroke="var(--navy)" strokeWidth="6" strokeLinecap="round" />
+          {items.map((p, i) => (<g key={"l" + i}><line x1={LPIN[i][0]} y1={LPIN[i][1]} x2={LPIN[i][2]} y2={LPIN[i][3]} stroke="var(--navy)" strokeWidth="1.5" strokeDasharray="3 3" /><circle cx={LPIN[i][2]} cy={LPIN[i][3]} r="4" fill="var(--navy)" /></g>))}
+          {items.map((p, i) => (
+            <g key={"p" + i} className={"w-pin" + (on === i ? " on" : "")} onClick={() => setOn(i)}>
+              <circle cx={LPIN[i][0]} cy={LPIN[i][1]} r="22" fill="transparent" />
+              <circle className="ring" cx={LPIN[i][0]} cy={LPIN[i][1]} r="15" />
+              <circle cx={LPIN[i][0]} cy={LPIN[i][1]} r="9" className="dot" />
+            </g>
+          ))}
+        </svg>
+        <div className="w-seg two" role="group" aria-label="Deo okvira">
+          {items.map((p, i) => (<button key={i} type="button" className={on === i ? "on" : ""} aria-pressed={on === i} onClick={() => setOn(i)}>{p.t}</button>))}
+        </div>
+      </div>
+      <div className="w-out" aria-live="polite">
+        <p className="w-kick">{it.t}</p>
+        <p className="w-main">{it.d}</p>
+      </div>
+    </section>
+  );
+}
+
+function Quiz({ qs, res }) {
+  const [a, setA] = useState(qs.map(() => null));
+  const n = a.filter((x) => x !== null).length;
+  const score = a.reduce((s, x, i) => s + (x === null ? 0 : qs[i].o[x].w), 0);
+  const r = score >= qs.length - 0.5 ? res[0] : score >= 1 ? res[1] : res[2];
+  return (
+    <section className="w-box" aria-labelledby="h-quiz">
+      <h2 id="h-quiz" className="w-sr">Da li ti stoje</h2>
+      {qs.map((q, i) => (
+        <div key={i} className="w-duel">
+          <p className="w-h3">{q.q}</p>
+          <div className="w-duel-row" role="group" aria-label={q.q}>
+            {q.o.map((o, j) => (<button key={j} type="button" className={"w-dc" + (a[i] === j ? " on" : "")} aria-pressed={a[i] === j} onClick={() => setA((x) => x.map((v, k) => (k === i ? (v === j ? null : j) : v)))}><b>{o.t}</b></button>))}
+          </div>
+        </div>
+      ))}
+      <div className="w-out" aria-live="polite">
+        {n < qs.length ? <p className="w-kick">Odgovoreno {n} od {qs.length}</p> : (<><p className="w-kick">Tvoj odgovor</p><p className="w-main">{r.t}</p><p>{r.d}</p></>)}
+        {n > 0 && <button type="button" className="w-btn ghost" onClick={() => setA(qs.map(() => null))}>Poništi</button>}
+      </div>
+    </section>
+  );
+}
+
+function Check({ items }) {
+  const [c, setC] = useState(items.map(() => false));
+  const n = c.filter(Boolean).length;
+  return (
+    <section className="w-box" aria-labelledby="h-chk">
+      <h2 id="h-chk" className="w-sr">Provera pre kupovine</h2>
+      <div className="w-checks">
+        {items.map((l, i) => (<label key={i} className={c[i] ? "on" : ""}><input type="checkbox" checked={c[i]} onChange={() => setC((x) => x.map((v, k) => (k === i ? !v : v)))} /><span>{l}</span></label>))}
+      </div>
+      <div className="w-out" aria-live="polite">
+        <p className="w-kick">Provereno</p>
+        <div className="w-huge w-num">{n}<small>/{items.length}</small></div>
+        <p>{n === items.length ? "Možeš da kupiš." : "Prođi sve pre nego što platiš."}</p>
+      </div>
+    </section>
+  );
+}
+
 /* ---------- registar i montiranje ---------- */
-const REG = { hot: Hotspots, fall: Fall, duel: Duel, lenssec: LensSection, eyelens: EyeLens, fit: Fit, bridge: Bridge,  engine: Engine, calc: LensCalc, xray: Xray, anti: Anti, faq: Faq, facewidth: FaceWidth, rx: Rx, screen: Screen, material: Material, tint: Tint };
+const REG = { pins: Pins, quiz: Quiz, check: Check, hot: Hotspots, fall: Fall, duel: Duel, lenssec: LensSection, eyelens: EyeLens, fit: Fit, bridge: Bridge,  engine: Engine, calc: LensCalc, xray: Xray, anti: Anti, faq: Faq, facewidth: FaceWidth, rx: Rx, screen: Screen, material: Material, tint: Tint };
 let roots = [];
 window.mountWidgets = function (scope) {
   (scope || document).querySelectorAll("[data-w]").forEach((el) => {

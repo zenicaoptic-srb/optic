@@ -17,8 +17,8 @@ Ovaj folder je gotov statički sajt. Nema build koraka: prebaci sve fajlove u ko
 
 ## Struktura adresa
 - `/` početna
-- `/journal/forma/`, `/journal/staklo/`, `/journal/vid/` rubrike
-- `/journal/<naslov-članka>/` svaki članak (10 članaka, uz 3 rubrike, početnu i 404)
+- `/journal/zdravlje/`, `/journal/dioptrija/`, `/journal/moda/`, `/journal/brendovi/` rubrike
+- `/journal/<naslov-članka>/` svaki članak (11 članaka, uz 4 rubrike, početnu i 404)
 - `/sitemap.xml`, `/robots.txt`, `/feed.xml`
 
 ## Napomene

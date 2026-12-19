@@ -1,0 +1,45 @@
+{
+ "framework": null,
+ "buildCommand": null,
+ "installCommand": null,
+ "outputDirectory": ".",
+ "trailingSlash": true,
+ "redirects": [
+  {
+   "source": "/probaj/",
+   "destination": "/laboratorija/",
+   "permanent": true
+  },
+  {
+   "source": "/probaj/:p/",
+   "destination": "/laboratorija/:p/",
+   "permanent": true
+  },
+  {
+   "source": "/journal/forma/",
+   "destination": "/journal/moda/",
+   "permanent": true
+  },
+  {
+   "source": "/journal/staklo/",
+   "destination": "/journal/dioptrija/",
+   "permanent": true
+  },
+  {
+   "source": "/journal/vid/",
+   "destination": "/journal/zdravlje/",
+   "permanent": true
+  },
+  {
+   "source": "/(.*)",
+   "has": [
+    {
+     "type": "host",
+     "value": "optikazenica.rs"
+    }
+   ],
+   "destination": "https://www.optikazenica.rs/$1",
+   "permanent": true
+  }
+ ]
+}

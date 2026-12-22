@@ -22,17 +22,32 @@
   },
   {
    "source": "/journal/forma/",
-   "destination": "/journal/moda/",
+   "destination": "/journal/izbor-naocara/",
+   "permanent": true
+  },
+  {
+   "source": "/journal/moda/",
+   "destination": "/journal/izbor-naocara/",
    "permanent": true
   },
   {
    "source": "/journal/staklo/",
-   "destination": "/journal/dioptrija/",
+   "destination": "/journal/vid-i-dioptrija/",
+   "permanent": true
+  },
+  {
+   "source": "/journal/dioptrija/",
+   "destination": "/journal/vid-i-dioptrija/",
    "permanent": true
   },
   {
    "source": "/journal/vid/",
-   "destination": "/journal/zdravlje/",
+   "destination": "/journal/vid-i-dioptrija/",
+   "permanent": true
+  },
+  {
+   "source": "/journal/zdravlje/",
+   "destination": "/journal/vid-i-dioptrija/",
    "permanent": true
   },
   {

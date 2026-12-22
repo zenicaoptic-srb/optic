@@ -19,6 +19,7 @@ Ovaj folder je gotov statički sajt. Nema build koraka: prebaci sve fajlove u ko
 - `/` početna
 - `/journal/vid-i-dioptrija/`, `/journal/izbor-naocara/`, `/journal/decije-naocare/`, `/journal/suncane-naocare/`, `/journal/naocare-za-ekran/`, `/journal/brendovi/`, `/journal/o-nama/` teme
 - `/journal/<naslov-članka>/` svaki članak (11 članaka, uz 4 rubrike, početnu i 404)
+- `/en/...` engleska verzija svake stranice (prevod je u `en/dict.json` izvora)
 - `/sitemap.xml`, `/robots.txt`, `/feed.xml`
 
 ## Napomene
